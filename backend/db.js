@@ -1,17 +1,17 @@
 // db.js - simple mysql2 promise pool
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+const config = require('./config');
 
 
 const pool = mysql.createPool({
-host: process.env.DB_HOST,
-port: process.env.DB_PORT || 3306,
-user: process.env.DB_USER,
-password: process.env.DB_PASS,
-database: process.env.DB_NAME,
-waitForConnections: true,
-connectionLimit: 10,
-queueLimit: 0
+  host: config.db.host,
+  port: config.db.port,
+  user: config.db.user,
+  password: config.db.password,
+  database: config.db.database,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
 
